@@ -1086,11 +1086,14 @@ function viewLetters(){
 }
 /* ---------- stories: read page by page, the Hebrew on tap ---------- */
 var RD=null;                       // {i: story index, p: page (pages.length = the word list), he: {} shown translations}
+/* story pictures (data/pictures.js): one per page; the card shows a picture that tells the story at a glance */
+var COVER={rapunzel:3, snowwhite:1, hansel:5, cinderella:3};
+function storyPic(id, k){ var P=((window.ALEF||{}).PICTURES||{})[id]; return P && P[k] ? '<div class="st-pic">'+P[k]+'</div>' : ''; }
 function viewStories(){
   var h='<h1 class="title">סיפורים</h1><p class="sub">סיפורים קצרים לקריאה. קוראים עמוד אחרי עמוד, והתרגום לעברית מופיע בלחיצה. בסוף כל סיפור יש תרגול קצר.</p>'+(TIPS.punct?'<button class="btn wide" data-act="tip:punct" style="margin-bottom:1rem">סימני פיסוק באמהרית</button>':'')+'<div class="stories">';
   STORIES.forEach(function(st,i){
     var m=mastery(st.deck.items), n=0; st.pages.forEach(function(pg){ n+=pg.length; });
-    h+='<button class="scard-story" data-act="story:'+i+'">'+weave(unitLook(i+2).mo, m.n?Math.round(100*m.seen/m.n):0, 12)+
+    h+='<button class="scard-story" data-act="story:'+i+'">'+weave(unitLook(i+2).mo, m.n?Math.round(100*m.seen/m.n):0, 12)+storyPic(st.id, COVER[st.id]||0)+
       '<span class="st-he">'+esc(st.he)+'</span><span class="st-am eth" lang="am">'+esc(st.am)+'</span>'+
       '<small>'+st.pages.length+' עמודים, '+n+' משפטים'+(m.seen?' · '+m.seen+' מתוך '+m.n+' כבר תורגלו':'')+'</small></button>';
   });
@@ -1102,12 +1105,12 @@ function viewReader(){
     '<div class="lbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'">'+weave(unitLook(RD.i+2).mo,pct,14)+'</div></div>'+
     '<h2 class="ask st-title">'+esc(st.he)+'<small class="eth" lang="am">'+esc(st.am)+'</small></h2>';
   if (!last){
-    h+='<p class="rd-pg">עמוד '+(RD.p+1)+' מתוך '+P+'</p><div class="rd-page">'+st.pages[RD.p].map(function(x,k){
+    h+='<p class="rd-pg">עמוד '+(RD.p+1)+' מתוך '+P+'</p>'+storyPic(st.id, RD.p)+'<div class="rd-page">'+st.pages[RD.p].map(function(x,k){
       var key=RD.p+"-"+k, on=!!RD.he[key];
       return '<div class="sent"><p class="eth" lang="am">'+esc(x[0])+'</p><p class="lat">'+esc(x[1])+'</p>'+
         (on?'<p class="he">'+esc(x[2])+'</p>':'<button class="he-btn" data-act="rhe:'+key+'">הצגת התרגום</button>')+'</div>'; }).join("")+'</div>';
   } else {
-    h+='<p class="rd-pg">מילים מהסיפור</p><div class="meet">'+st.words.map(function(w){ return wordRow(w[0], w[1], w[2]); }).join("")+'</div>';
+    h+='<p class="rd-pg">מילים מהסיפור</p>'+storyPic(st.id, P-1)+'<div class="meet">'+st.words.map(function(w){ return wordRow(w[0], w[1], w[2]); }).join("")+'</div>';
   }
   h+='</div><div class="l-foot"><div class="row">';
   if (!last) h+='<button class="btn" data-act="rdgo:-1" style="flex:1"'+(RD.p?'':' disabled')+'>הקודם</button><button class="btn primary" data-act="rdgo:1" style="flex:2">'+(RD.p===P-1?'למילים מהסיפור':'הבא')+'</button>';

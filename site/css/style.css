@@ -479,3 +479,8 @@ h2.ask.st-title small{display:block; font-size:1rem; font-weight:500; color:var(
 .sday i{width:1.1rem; height:1.1rem; transform:rotate(45deg); border-radius:2px; background:var(--line)}
 .sday.on i{background:#F4B41A} .sday.today.on i{background:#D43C28; box-shadow:0 0 .5rem rgba(212,60,40,.6)}
 @media (prefers-reduced-motion:reduce){ .combo.pop,.mascot.cheer,.mascot.droop,.flame,.flame svg{animation:none} }
+
+/* story pictures */
+.st-pic{border-radius:.8rem; overflow:hidden; border:1.5px solid var(--line); margin:0 0 1rem; line-height:0; background:var(--soft)}
+.st-pic svg{display:block; width:100%; height:auto; aspect-ratio:320/200}
+.scard-story .st-pic{border:0; border-radius:0; margin:-.7rem 0 .7rem; width:100%}
